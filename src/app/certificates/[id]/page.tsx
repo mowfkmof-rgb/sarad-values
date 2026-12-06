@@ -27,7 +27,7 @@ export default async function CertificatePage({ params }: { params: Promise<{ id
       <article className="relative flex aspect-[297/210] flex-col items-center justify-center overflow-hidden rounded-3xl bg-navy-900 p-[4%] text-center text-ivory print:rounded-none print:[print-color-adjust:exact]">
         <div className="pointer-events-none absolute inset-[2.5%] rounded-2xl border-2 border-gold-500/80 print:rounded-none" />
         <div className="pointer-events-none absolute inset-[3.5%] rounded-xl border border-gold-300/40 print:rounded-none" />
-        <Image src="/images/sarad-logo-full.png" alt="سُراد" width={150} height={150} className="h-auto w-[18%]" />
+        <Image src="/images/sarad-logo-tent.png" alt="سُراد" width={600} height={559} className="h-auto w-[18%]" />
         <p className="mt-[2%] text-lg tracking-wide text-gold-300 md:text-2xl">شهادة إتمام</p>
         <p className="mt-[1.5%] text-sm text-ivory/80 md:text-lg">تشهد سُراد بأن</p>
         <h1 className="mt-[1%] text-4xl font-bold md:text-7xl">

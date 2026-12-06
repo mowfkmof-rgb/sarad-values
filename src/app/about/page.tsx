@@ -31,7 +31,7 @@ export default function AboutPage() {
       <section className="bg-navy-900 py-16 text-ivory">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-5">
           <div className="md:col-span-2">
-            <Image src="/images/sarad-logo-full.png" alt="شعار سُراد" width={560} height={376} className="mx-auto h-48 w-auto" />
+            <Image src="/images/sarad-logo-tent.png" alt="شعار سُراد" width={600} height={559} className="mx-auto h-48 w-auto" />
           </div>
           <div className="md:col-span-3">
             <p className="text-sm font-bold text-gold-300">قصة الاسم</p>

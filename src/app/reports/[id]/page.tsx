@@ -42,7 +42,7 @@ export default async function ReportPage({ params }: { params: Promise<{ id: str
             {post ? ` · البعدي: ${fmtDay(post.completedAt)}` : " · البعدي: لم يُجرَ بعد"}
           </p>
         </div>
-        <Image src="/images/sarad-logo-horizontal.png" alt="سُراد" width={140} height={58} />
+        <Image src="/images/sarad-logo-tent.png" alt="سُراد" width={600} height={559} className="h-20 w-auto" />
       </header>
 
       <p className="mt-6 leading-8 text-ink/85">

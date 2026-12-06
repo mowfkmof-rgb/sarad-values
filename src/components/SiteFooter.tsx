@@ -10,7 +10,7 @@ export async function SiteFooter() {
     <footer className="print:hidden bg-navy-950 text-ivory/80">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-4">
         <div>
-          <Image src="/images/sarad-logo-full.png" alt="شعار سُراد" width={560} height={376} className="h-28 w-auto" />
+          <Image src="/images/sarad-logo-tent.png" alt="شعار سُراد" width={600} height={559} className="h-32 w-auto" />
           <p className="mt-4 text-sm leading-7">{sarad.legalName} · {sarad.city}</p>
           <p className="mt-1 text-sm font-bold text-gold-300">{sarad.slogan}</p>
         </div>

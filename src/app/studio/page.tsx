@@ -213,7 +213,7 @@ export default async function StudioPage() {
         <p className="text-center text-sm text-gold-300">الجهات المنظّمة والشريكة</p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <div className="flex items-center gap-6 rounded-3xl border border-ivory/10 bg-navy-900 p-6">
-            <Image src="/images/sarad-logo-full.png" alt="سُراد" width={110} height={110} className="h-auto w-24" />
+            <Image src="/images/sarad-logo-tent.png" alt="سُراد" width={600} height={559} className="h-auto w-24" />
             <div>
               <p className="text-sm text-gold-300">الجهة المنظّمة</p>
               <h3 className="text-2xl font-bold">مؤسسة سُراد لتنظيم الفعاليات</h3>

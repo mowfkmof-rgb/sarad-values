@@ -30,12 +30,12 @@ export async function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="flex shrink-0 items-center" aria-label="سُراد لتنظيم الفعاليات، الصفحة الرئيسية">
           <Image
-            src="/images/sarad-logo-horizontal.png"
-            alt="شعار سُراد"
-            width={261}
-            height={109}
+            src="/images/sarad-logo-tent.png"
+            alt="شعار سُراد لتنظيم الفعاليات"
+            width={600}
+            height={559}
             priority
-            className="h-10 w-auto"
+            className="h-16 w-auto md:h-20"
           />
         </Link>
 

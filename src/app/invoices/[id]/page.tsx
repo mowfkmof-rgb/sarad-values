@@ -43,7 +43,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
               {invoiceNumber(inv.seq, inv.issuedAt)}
             </p>
           </div>
-          <Image src="/images/sarad-logo-horizontal.png" alt="سُراد" width={150} height={63} />
+          <Image src="/images/sarad-logo-tent.png" alt="سُراد" width={600} height={559} className="h-20 w-auto" />
         </header>
         <div className="grid gap-6 p-6 sm:grid-cols-2">
           <div>
