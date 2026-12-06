@@ -8,7 +8,6 @@ export const navLinks = [
   { href: "/about", label: "من نحن" },
   { href: "/services", label: "خدماتنا" },
   { href: "/studio", label: "استوديو الذات" },
-  { href: "/audience", label: "لمن نقدّم" },
   { href: "/contact", label: "تواصل معنا" },
 ];
 

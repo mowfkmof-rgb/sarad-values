@@ -8,11 +8,10 @@ export async function SiteFooter() {
   const { contact } = await getSettings();
   return (
     <footer className="print:hidden bg-navy-950 text-ivory/80">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-4">
         <div>
-          <Image src="/images/sarad-logo-tent.png" alt="شعار سُراد" width={600} height={559} className="h-32 w-auto" />
-          <p className="mt-4 text-sm leading-7">{sarad.legalName} · {sarad.city}</p>
-          <p className="mt-1 text-sm font-bold text-gold-300">{sarad.slogan}</p>
+          <Image src="/images/sarad-logo-tent.png" alt="شعار سُراد" width={600} height={559} className="h-28 w-auto" />
+          
         </div>
         <nav aria-label="روابط الموقع">
           <h2 className="mb-3 font-bold text-gold-300">روابط</h2>
@@ -25,7 +24,7 @@ export async function SiteFooter() {
               </li>
             ))}
             <li>
-              <Link href="/quote" className="hover:text-gold-300">اطلب عرضًا</Link>
+              <Link href="/audience" className="hover:text-gold-300">لمن نقدّم</Link>
             </li>
             <li>
               <Link href="/privacy" className="hover:text-gold-300">الخصوصية والشروط</Link>
@@ -40,9 +39,6 @@ export async function SiteFooter() {
                 <Link href={`/services/${s.slug}`} className="hover:text-gold-300">{s.name}</Link>
               </li>
             ))}
-            <li>
-              <Link href="/services/experience#outside-the-field" className="hover:text-gold-300">برنامج «خارج الملعب»</Link>
-            </li>
             <li>
               <Link href="/studio" className="hover:text-gold-300">استوديو الذات (برنامج القيم)</Link>
             </li>
@@ -61,9 +57,6 @@ export async function SiteFooter() {
               <li>إنستغرام: <a className="hover:text-gold-300" dir="ltr" href={`https://instagram.com/${contact.instagram}`}>@{contact.instagram}</a></li>
             ) : null}
           </ul>
-          <p className="mt-4 text-xs leading-6 text-ivory/55">
-            اختبارات استوديو الذات أدوات تربوية وليست أدوات تشخيص نفسي أو طبي. إذا كان لديك قلق على صحة طفلك النفسية فاستشر مختصًا مرخّصًا.
-          </p>
         </div>
       </div>
       <div className="border-t border-gold-500/15 py-4 text-center text-xs text-ivory/50">
