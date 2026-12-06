@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
-import { siteSettings } from "@/content/settings";
+import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = { title: "تواصل معنا" };
 
-export default function ContactPage() {
+export const dynamic = "force-dynamic";
+
+export default async function ContactPage() {
+  const siteSettings = (await getSettings()).contact;
   const items = [
     siteSettings.whatsapp && {
       label: "واتساب",

@@ -58,3 +58,13 @@ body {
   color: var(--color-navy-900) !important;
   font-weight: 700;
 }
+
+@media print {
+  /* gradient text prints as a box in some PDF engines: use solid gold */
+  .gold-text {
+    background: none !important;
+    -webkit-text-fill-color: currentColor;
+    color: var(--color-gold-500);
+  }
+  .card { break-inside: avoid; }
+}

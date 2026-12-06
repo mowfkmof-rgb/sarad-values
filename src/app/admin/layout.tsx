@@ -9,6 +9,8 @@ const nav = [
   { href: "/admin/interviews", label: "المقابلات والقرارات" },
   { href: "/admin/payments", label: "المدفوعات" },
   { href: "/admin/results", label: "النتائج" },
+  { href: "/admin/settings", label: "الإعدادات" },
+  { href: "/admin/items", label: "عبارات الاختبارات" },
 ];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

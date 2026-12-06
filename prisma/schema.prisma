@@ -99,6 +99,7 @@ model Application {
   payments    Payment[]
   assessments Assessment[]
   postOpenedAt DateTime? // staff opened the post-test for this child (end of program)
+  reportNote   String? // coach's note shown in the parent report
 
   @@index([status])
 }
@@ -199,4 +200,13 @@ model Assessment {
   completedAt   DateTime          @default(now())
 
   @@unique([applicationId, kind])
+}
+
+// Editable site settings (pricing, thresholds, contact, program schedule, test items).
+// Missing keys fall back to the defaults in src/content.
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+  updatedBy String?
 }

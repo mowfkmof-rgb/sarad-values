@@ -23,6 +23,16 @@ export default async function PayPage({ params }: { params: Promise<{ id: string
 
   const checkout = await openCheckout(app.id, user.id);
   if (!checkout) redirect("/account");
+  if ("full" in checkout) {
+    return (
+      <section className="mx-auto max-w-2xl px-4 py-14">
+        <div className="card text-center">
+          <h1 className="text-2xl font-bold text-navy-900">اكتملت مقاعد هذه الدورة</h1>
+          <p className="mt-2 text-ink/75">نعتذر، امتلأت المقاعد قبل إتمام الدفع. سيتواصل معكم فريق سُراد بخصوص الدورة القادمة.</p>
+        </div>
+      </section>
+    );
+  }
   const { payment } = checkout;
   const origin = await siteOrigin();
 

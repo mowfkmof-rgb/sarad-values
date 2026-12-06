@@ -23,8 +23,20 @@ function Bar({ score, color, label }: { score: number | null; color: string; lab
   );
 }
 
-export function ResultsView({ pre, post, versionLabel }: { pre: ValueScaleScores | null; post: ValueScaleScores | null; versionLabel?: string }) {
-  const { rows, total } = compare(pre, post);
+type T = { needsSupportBelow: number; goodFrom: number };
+
+export function ResultsView({
+  pre,
+  post,
+  versionLabel,
+  thresholds,
+}: {
+  pre: ValueScaleScores | null;
+  post: ValueScaleScores | null;
+  versionLabel?: string;
+  thresholds: T;
+}) {
+  const { rows, total } = compare(pre, post, thresholds);
   return (
     <div className="space-y-6">
       <div className="card">
@@ -90,7 +102,7 @@ export function ResultsView({ pre, post, versionLabel }: { pre: ValueScaleScores
           </tbody>
         </table>
         <p className="mt-4 text-xs leading-6 text-ink/60">
-          المستويات: أقل من 50 يحتاج دعمًا، من 50 إلى 74 متوسط، من 75 فأعلى جيد. هذه نتائج أداة تربوية لمتابعة نمو القيم، وليست
+          المستويات: أقل من {thresholds.needsSupportBelow} يحتاج دعمًا، من {thresholds.needsSupportBelow} إلى أقل من {thresholds.goodFrom} متوسط، من {thresholds.goodFrom} فأعلى جيد. هذه نتائج أداة تربوية لمتابعة نمو القيم، وليست
           تشخيصًا نفسيًا أو طبيًا، ولم تُقنَّن إحصائيًا بعد.
         </p>
       </div>

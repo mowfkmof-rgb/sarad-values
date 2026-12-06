@@ -2,6 +2,7 @@ import "server-only";
 import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { quote, type OtherPaid } from "@/lib/pricing";
+import { getSettings } from "@/lib/settings";
 import { fetchPayment, type MoyasarPayment } from "./moyasar";
 
 /** Other paid applications of the same parent, used for discounts. */
@@ -19,7 +20,13 @@ async function otherPaidFor(parentId: string, excludeApplicationId: string): Pro
 export async function openCheckout(applicationId: string, parentId: string) {
   const app = await db.application.findFirst({ where: { id: applicationId, child: { parentId } } });
   if (!app || app.status !== "ACCEPTED") return null;
-  const q = quote(app, await otherPaidFor(parentId, app.id));
+  const s = await getSettings();
+  const seats = s.programRuns[app.programSlug as keyof typeof s.programRuns]?.seats ?? 0;
+  if (seats > 0) {
+    const taken = await db.application.count({ where: { programSlug: app.programSlug, status: "PAID" } });
+    if (taken >= seats) return { full: true as const };
+  }
+  const q = quote(app, await otherPaidFor(parentId, app.id), s.pricing);
   const data = {
     subtotalHalalas: q.subtotalHalalas,
     discountHalalas: q.discountHalalas,

@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
-import { joinSteps, pricing, programs } from "@/content/programs";
+import { joinSteps, programs } from "@/content/programs";
+import { getSettings } from "@/lib/settings";
 import { formatSar } from "@/content/settings";
 
 export const metadata: Metadata = { title: "الرسوم والتسجيل" };
 
-export default function FeesPage() {
+export const dynamic = "force-dynamic";
+
+export default async function FeesPage() {
+  const { pricing, programRuns } = await getSettings();
   const sibling = pricing.pricePerProgramSar * (1 - pricing.siblingDiscountPercent / 100);
   return (
     <>
@@ -21,9 +25,12 @@ export default function FeesPage() {
             <div key={p.slug} className="card text-center">
               <h2 className="text-2xl font-bold text-navy-900">{p.name}</h2>
               <p className="text-sm text-ink/60">«{p.motto}»</p>
+              {programRuns[p.slug].startDate ? (
+                <p className="mt-2 text-sm text-ink/75">يبدأ: {programRuns[p.slug].startDate}</p>
+              ) : null}
               <p className="mt-6 text-4xl font-bold text-gold-700">{formatSar(pricing.pricePerProgramSar)}</p>
               <p className="mt-1 text-sm text-ink/60">
-                {pricing.vatEnabled ? "شامل ضريبة القيمة المضافة" : "للبرنامج كاملًا"}
+                {pricing.vatEnabled ? `للبرنامج كاملًا + ضريبة القيمة المضافة ${pricing.vatPercent}%` : "للبرنامج كاملًا"}
               </p>
             </div>
           ))}

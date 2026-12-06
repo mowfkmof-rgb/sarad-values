@@ -3,10 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { programNumbers, programs, stages } from "@/content/programs";
+import { getSettings } from "@/lib/settings";
 
-export function generateStaticParams() {
-  return programs.map((p) => ({ slug: p.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -18,6 +17,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const program = programs.find((p) => p.slug === slug);
   if (!program) notFound();
+  const run = (await getSettings()).programRuns[program.slug];
 
   return (
     <>
@@ -31,6 +31,14 @@ export default async function ProgramPage({ params }: { params: Promise<{ slug: 
           </h1>
           <p className="mt-2 text-2xl">«{program.motto}»</p>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-ivory/85">{program.summary}</p>
+          {run.startDate || run.schedule ? (
+            <div className="mt-6 inline-flex flex-wrap gap-x-6 gap-y-2 rounded-2xl bg-white/10 px-5 py-3 text-ivory/90">
+              {run.startDate ? <span>📅 يبدأ: {run.startDate}</span> : null}
+              {run.schedule ? <span>🕓 {run.schedule}</span> : null}
+              {run.location ? <span>📍 {run.location}</span> : null}
+              {run.seats > 0 ? <span>👥 {run.seats} مقعدًا فقط</span> : null}
+            </div>
+          ) : null}
         </div>
       </section>
 

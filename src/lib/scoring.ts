@@ -43,7 +43,7 @@ export const levelLabel: Record<Level, string> = {
   good: "جيد",
 };
 
-export function levelFor(score: number, t = thresholds): Level {
+export function levelFor(score: number, t: Pick<typeof thresholds, "needsSupportBelow" | "goodFrom"> = thresholds): Level {
   if (score < t.needsSupportBelow) return "needs_support";
   if (score < t.goodFrom) return "average";
   return "good";

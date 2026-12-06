@@ -2,27 +2,28 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { diagnosticItems, likert, recommendationText } from "@/content/assessments";
+import { likert, recommendationText, type Item } from "@/content/assessments";
 import { programs, type ProgramSlug } from "@/content/programs";
 import {
   ageOn,
   diagnose,
   PROGRAM_ORDER,
-  thresholds,
   versionForAge,
   type Answers,
   type DiagnosticResult,
   type Version,
 } from "@/lib/scoring";
 
-// Mixed order so items from one program are not grouped together.
-const ORDERED = [0, 1, 2, 3, 4].flatMap((i) => PROGRAM_ORDER.map((p) => diagnosticItems[p][i]));
 
 const programName = (slug: ProgramSlug) => programs.find((p) => p.slug === slug)!.name;
 
 type Stage = "intro" | "questions" | "result";
 
-export function DiagnosticQuiz() {
+type Thresholds = { minAge: number; maxAge: number; selfFromAge: number; tieMargin: number; allLowBelow: number; needsSupportBelow: number; goodFrom: number };
+
+export function DiagnosticQuiz({ items, thresholds }: { items: Record<ProgramSlug, Item[]>; thresholds: Thresholds }) {
+  // Mixed order so items from one program are not grouped together.
+  const ORDERED = useMemo(() => [0, 1, 2, 3, 4].flatMap((i) => PROGRAM_ORDER.map((p) => items[p][i])), [items]);
   const [stage, setStage] = useState<Stage>("intro");
   const [consent, setConsent] = useState(false);
   const [birthDate, setBirthDate] = useState("");
@@ -40,7 +41,7 @@ export function DiagnosticQuiz() {
     if (!birthDate) return setError("اكتب تاريخ ميلاد الطفل.");
     const [y, m, d] = birthDate.split("-").map(Number);
     const age = ageOn(new Date(y, m - 1, d), today);
-    const v = versionForAge(age);
+    const v = versionForAge(age, thresholds);
     if (!v) return setError(`البرنامج للأعمار من ${thresholds.minAge} إلى ${thresholds.maxAge} سنة. عمر الطفل المدخل ${age} سنة.`);
     setError("");
     setVersion(v);
@@ -54,7 +55,7 @@ export function DiagnosticQuiz() {
     if (index < ORDERED.length - 1) {
       setIndex(index + 1);
     } else {
-      const r = diagnose(diagnosticItems, next);
+      const r = diagnose(items, next, thresholds);
       setResult(r);
       try {
         sessionStorage.setItem(

@@ -5,6 +5,7 @@ import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { isProgram, nextTestFor } from "@/lib/assessments";
 import { cleanAnswers, scoreValueScale } from "@/lib/valueScale";
+import { getSettings } from "@/lib/settings";
 
 /** Saves a completed pre/post test. Kind and version are decided on the server, never by the browser. */
 export async function submitAssessmentAction(applicationId: string, answers: unknown): Promise<{ ok: boolean; error?: string }> {
@@ -18,7 +19,7 @@ export async function submitAssessmentAction(applicationId: string, answers: unk
   if (!next.kind) return { ok: false, error: "لا يوجد اختبار متاح الآن لهذا الطفل." };
   let clean;
   try {
-    clean = cleanAnswers(app.programSlug, answers);
+    clean = cleanAnswers(app.programSlug, answers, (await getSettings()).valueScale);
   } catch {
     return { ok: false, error: "أجب عن جميع العبارات ثم أرسل." };
   }
@@ -30,7 +31,7 @@ export async function submitAssessmentAction(applicationId: string, answers: unk
         version: next.version,
         ageAtTest: next.age,
         answers: clean,
-        scores: scoreValueScale(app.programSlug, clean),
+        scores: scoreValueScale(app.programSlug, clean, (await getSettings()).valueScale),
       },
     });
   } catch {
@@ -58,4 +59,14 @@ export async function openPostForProgramAction(form: FormData) {
     data: { postOpenedAt: new Date() },
   });
   revalidatePath("/admin/results");
+}
+
+/** Staff writes the coach's note shown in the parent report. */
+export async function saveReportNoteAction(_p: { ok?: boolean; error?: string } | undefined, form: FormData) {
+  await requireUser(["ADMIN", "STAFF"]);
+  const id = String(form.get("applicationId") ?? "");
+  const note = String(form.get("reportNote") ?? "").trim().slice(0, 2000);
+  await db.application.update({ where: { id }, data: { reportNote: note || null } });
+  revalidatePath(`/admin/results/${id}`);
+  return { ok: true };
 }

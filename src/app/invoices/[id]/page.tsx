@@ -7,7 +7,7 @@ import { fmtDay, programName } from "@/lib/format";
 import { invoiceNumber } from "@/lib/payments/service";
 import { PriceBreakdown } from "@/components/PriceBreakdown";
 import { PrintButton } from "@/components/PrintButton";
-import { siteSettings } from "@/content/settings";
+import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = { title: "الفاتورة", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -28,6 +28,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
   const p = inv.payment;
   const taxInvoice = p.vatPercent > 0 && Boolean(inv.sellerVatNumber);
   const sellerName = process.env.SELLER_NAME || "سُراد";
+  const siteSettings = (await getSettings()).contact;
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-10 print:py-0">

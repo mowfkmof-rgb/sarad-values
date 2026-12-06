@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { fmtDay, programName } from "@/lib/format";
 import type { ValueScaleScores } from "@/lib/valueScale";
 import { ResultsView } from "@/components/ResultsView";
+import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = { title: "نتائج مقياس القيم" };
 export const dynamic = "force-dynamic";
@@ -39,9 +40,22 @@ export default async function ResultsPage({ params, searchParams }: { params: Pr
         {pre ? `القبلي: ${fmtDay(pre.completedAt)}` : "لم يُجرَ الاختبار القبلي بعد"}
         {post ? ` · البعدي: ${fmtDay(post.completedAt)}` : ""}
       </p>
+      {pre ? (
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link href={`/reports/${app.id}`} className="btn-gold px-5 py-2">
+            تقرير ولي الأمر (PDF)
+          </Link>
+          {post && app.status === "PAID" ? (
+            <Link href={`/certificates/${app.id}`} className="btn-navy px-5 py-2">
+              🎓 الشهادة
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
       <div className="mt-6">
         {pre ? (
           <ResultsView
+            thresholds={(await getSettings()).thresholds}
             pre={pre.scores as ValueScaleScores}
             post={(post?.scores as ValueScaleScores) ?? null}
             versionLabel={pre.version === "SELF" ? "أجاب الطفل بنفسه (نسخة 12 إلى 16 سنة)." : "أجاب ولي الأمر (نسخة 8 إلى 11 سنة)."}

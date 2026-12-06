@@ -4,6 +4,9 @@ import { db } from "@/lib/db";
 import { fmtDay, programName } from "@/lib/format";
 import type { ValueScaleScores } from "@/lib/valueScale";
 import { ResultsView } from "@/components/ResultsView";
+import { saveReportNoteAction } from "@/app/actions/assessments";
+import { SettingsForm } from "@/components/admin/SettingsForm";
+import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +31,7 @@ export default async function AdminResultDetail({ params }: { params: Promise<{ 
       <div className="mt-6">
         {pre ? (
           <ResultsView
+            thresholds={(await getSettings()).thresholds}
             pre={pre.scores as ValueScaleScores}
             post={(post?.scores as ValueScaleScores) ?? null}
             versionLabel={pre.version === "SELF" ? "نسخة الطفل (12 إلى 16)." : "نسخة ولي الأمر (8 إلى 11)."}
@@ -36,6 +40,19 @@ export default async function AdminResultDetail({ params }: { params: Promise<{ 
           <p className="card">لم يُجرَ الاختبار القبلي بعد.</p>
         )}
       </div>
+      {pre ? (
+        <div className="card mt-6">
+          <h2 className="text-xl font-bold text-navy-900">كلمة المدرب في تقرير ولي الأمر</h2>
+          <SettingsForm action={saveReportNoteAction} label="حفظ الكلمة">
+            <input type="hidden" name="applicationId" value={app.id} />
+            <textarea name="reportNote" defaultValue={app.reportNote ?? ""} rows={4} className="mt-3 block w-full rounded-xl border border-ivory-200 bg-ivory p-3" placeholder="ملاحظات إيجابية عن تقدّم الطفل ونصائح للأسرة" />
+          </SettingsForm>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a href={`/reports/${app.id}`} className="btn-gold px-5 py-2">تقرير ولي الأمر (PDF)</a>
+            {post && app.status === "PAID" ? <a href={`/certificates/${app.id}`} className="btn-navy px-5 py-2">الشهادة (PDF)</a> : null}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

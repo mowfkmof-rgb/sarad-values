@@ -7,6 +7,7 @@ import { isProgram, nextTestFor } from "@/lib/assessments";
 import { programName } from "@/lib/format";
 import { orderedItems } from "@/lib/valueScale";
 import { ValueScaleQuiz } from "@/components/ValueScaleQuiz";
+import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = { title: "مقياس القيم" };
 export const dynamic = "force-dynamic";
@@ -43,7 +44,7 @@ export default async function AssessPage({ params }: { params: Promise<{ id: str
             childName={app.child.firstName}
             female={app.child.gender === "FEMALE"}
             programName={programName(app.programSlug)}
-            items={orderedItems(app.programSlug).map((it) => ({ id: it.id, text: next.version === "SELF" ? it.self : it.parent }))}
+            items={orderedItems(app.programSlug, (await getSettings()).valueScale).map((it) => ({ id: it.id, text: next.version === "SELF" ? it.self : it.parent }))}
           />
         ) : (
           <div className="card text-center">
