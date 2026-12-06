@@ -19,14 +19,19 @@ export async function SiteHeader() {
   return (
     <header className="print:hidden sticky top-0 z-40 border-b border-gold-500/20 bg-navy-900/95 text-ivory backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="shrink-0" aria-label="سُراد، الصفحة الرئيسية">
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="استوديو الذات، الصفحة الرئيسية">
+          <span className="leading-tight">
+            <span className="block text-lg font-bold text-ivory">استوديو الذات</span>
+            <span className="block text-[11px] tracking-wide text-gold-300">بإشراف سُراد</span>
+          </span>
+          <span aria-hidden className="h-8 w-px bg-gold-500/30" />
           <Image
             src="/images/sarad-logo-horizontal.png"
             alt="شعار سُراد"
             width={261}
             height={109}
             priority
-            className="h-10 w-auto"
+            className="h-9 w-auto"
           />
         </Link>
 
@@ -43,9 +48,11 @@ export async function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/diagnostic" className="btn-gold hidden px-4 py-2 text-sm sm:inline-flex">
-            اكتشف البرنامج الأنسب
-          </Link>
+          <span className="hidden sm:block">
+            <Link href="/diagnostic" className="btn-gold px-4 py-2 text-sm">
+              اكتشف البرنامج الأنسب
+            </Link>
+          </span>
           <Link href={accountHref} className="hidden text-sm text-ivory/80 hover:text-gold-300 sm:inline">
             {accountLabel}
           </Link>

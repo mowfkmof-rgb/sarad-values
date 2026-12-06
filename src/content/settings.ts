@@ -2,10 +2,10 @@
 // In a later milestone they move to the admin dashboard.
 export const siteSettings = {
   city: "جدة، المملكة العربية السعودية",
-  whatsapp: "", // e.g. "9665XXXXXXXX"
+  whatsapp: "966566681140", // from the Self Studio reference site (marked temporary there)
   phone: "",
-  email: "",
-  instagram: "",
+  email: "hello@selfstudio.sa",
+  instagram: "selfstudio.sa",
 };
 
 export function formatSar(amount: number) {

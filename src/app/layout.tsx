@@ -5,14 +5,15 @@ import "@fontsource/ibm-plex-sans-arabic/700.css";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: {
-    default: "برنامج القيم | سُراد",
-    template: "%s | سُراد",
+    default: "استوديو الذات | برنامج القيم من سُراد",
+    template: "%s | استوديو الذات",
   },
   description:
-    "برنامج سُراد للقيم في جدة للأعمار من 8 إلى 16: ورش وألعاب ومشاريع تبني شخصية متوازنة وواثقة وهادئة.",
+    "استوديو الذات: برنامج قيم تفاعلي في جدة للأعمار من 8 إلى 16، بإشراف مؤسسة سُراد لتنظيم الفعاليات وبالشراكة مع معهد الشبل الإبداعي للتدريب.",
 };
 
 export default function RootLayout({
@@ -26,6 +27,7 @@ export default function RootLayout({
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <WhatsAppButton />
       </body>
     </html>
   );
