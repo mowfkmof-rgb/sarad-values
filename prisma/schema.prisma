@@ -96,6 +96,7 @@ model Application {
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
   booking     InterviewBooking?
+  payments    Payment[]
 
   @@index([status])
 }
@@ -122,4 +123,53 @@ model InterviewBooking {
   createdAt     DateTime      @default(now())
 
   @@index([slotId])
+}
+
+enum PaymentStatus {
+  INITIATED // checkout opened, not paid yet
+  PAID
+  FAILED
+  REFUNDED
+  VOIDED
+}
+
+// One checkout attempt for one application. All money is in halalas (1 SAR = 100).
+model Payment {
+  id                String        @id @default(cuid())
+  applicationId     String
+  application       Application   @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  status            PaymentStatus @default(INITIATED)
+  subtotalHalalas   Int // program price before discount
+  discountHalalas   Int           @default(0)
+  discountReason    String? // "SIBLING" | "TWO_PROGRAMS"
+  vatPercent        Int           @default(0) // 0 while SARAD is not VAT-registered
+  vatHalalas        Int           @default(0)
+  amountHalalas     Int // what the parent pays = subtotal - discount + vat
+  currency          String        @default("SAR")
+  provider          String        @default("moyasar")
+  providerPaymentId String?       @unique
+  providerMessage   String?
+  sourceType        String? // creditcard, applepay, ...
+  sourceCompany     String? // mada, visa, master ...
+  paidAt            DateTime?
+  refundedAt        DateTime?
+  refundedHalalas   Int           @default(0)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  invoice           Invoice?
+
+  @@index([applicationId, status])
+}
+
+// Issued once a payment is confirmed. The number is sequential and never reused.
+model Invoice {
+  id         String   @id @default(cuid())
+  seq        Int      @unique @default(autoincrement())
+  paymentId  String   @unique
+  payment    Payment  @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  issuedAt   DateTime @default(now())
+  buyerName  String
+  buyerPhone String
+  // Seller VAT number at issue time; empty while SARAD is not VAT-registered.
+  sellerVatNumber String?
 }

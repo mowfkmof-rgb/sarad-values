@@ -4,7 +4,7 @@ import { navLinks } from "./SiteHeader";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-navy-950 text-ivory/80">
+    <footer className="print:hidden bg-navy-950 text-ivory/80">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
         <div>
           <Image

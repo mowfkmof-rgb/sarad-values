@@ -17,7 +17,7 @@ export async function SiteHeader() {
   const accountHref = user ? (user.role === "PARENT" ? "/account" : "/admin") : "/login";
   const accountLabel = user ? (user.role === "PARENT" ? "حسابي" : "لوحة الإدارة") : "دخول";
   return (
-    <header className="sticky top-0 z-40 border-b border-gold-500/20 bg-navy-900/95 text-ivory backdrop-blur">
+    <header className="print:hidden sticky top-0 z-40 border-b border-gold-500/20 bg-navy-900/95 text-ivory backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/" className="shrink-0" aria-label="سُراد، الصفحة الرئيسية">
           <Image

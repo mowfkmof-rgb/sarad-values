@@ -19,7 +19,11 @@ export default async function AccountPage({
     where: { parentId: user.id },
     orderBy: { createdAt: "asc" },
     include: {
-      applications: { orderBy: { createdAt: "desc" }, include: { booking: { include: { slot: true } } } },
+      applications: { orderBy: { createdAt: "desc" }, include: {
+          booking: { include: { slot: true } },
+          payments: { where: { invoice: { isNot: null } }, include: { invoice: true }, orderBy: { createdAt: "desc" }, take: 1 },
+        },
+      },
     },
   });
 
@@ -90,9 +94,14 @@ export default async function AccountPage({
                         </Link>
                       ) : null}
                       {a.status === "ACCEPTED" ? (
-                        <span className="rounded-full bg-ivory-200 px-4 py-2 text-sm text-ink/70">
-                          الدفع الإلكتروني سيُفعّل في المرحلة القادمة
-                        </span>
+                        <Link href={`/account/pay/${a.id}`} className="btn-gold px-4 py-2 text-sm">
+                          ادفع الرسوم وثبّت المقعد
+                        </Link>
+                      ) : null}
+                      {a.payments[0]?.invoice ? (
+                        <Link href={`/invoices/${a.payments[0].invoice.id}`} className="text-sm font-bold text-gold-700 underline">
+                          الفاتورة
+                        </Link>
                       ) : null}
                     </div>
                   </li>

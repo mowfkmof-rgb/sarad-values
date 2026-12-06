@@ -36,7 +36,7 @@ export const childSchema = z.object({
 });
 
 export type FormState =
-  | { error?: string; fieldErrors?: Record<string, string>; values?: Record<string, string> }
+  | { ok?: boolean; error?: string; fieldErrors?: Record<string, string>; values?: Record<string, string> }
   | undefined;
 
 /** Echo back what the user typed (never passwords) so the form keeps it after an error. */
