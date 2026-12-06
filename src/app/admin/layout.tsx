@@ -7,6 +7,7 @@ export const metadata = { title: "لوحة الإدارة", robots: { index: fal
 const nav = [
   { href: "/admin", label: "نظرة عامة" },
   { href: "/admin/interviews", label: "المقابلات والقرارات" },
+  { href: "/admin/quotes", label: "طلبات العروض" },
   { href: "/admin/payments", label: "المدفوعات" },
   { href: "/admin/results", label: "النتائج" },
   { href: "/admin/settings", label: "الإعدادات" },

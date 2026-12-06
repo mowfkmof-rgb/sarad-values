@@ -210,3 +210,40 @@ model Setting {
   updatedAt DateTime @updatedAt
   updatedBy String?
 }
+
+enum QuoteStatus {
+  NEW
+  CONTACTED
+  OFFER_SENT
+  WON
+  LOST
+}
+
+// "Request an offer" form for SARAD's services (organisations: academies, schools, ...).
+model QuoteRequest {
+  id            String      @id @default(cuid())
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  orgName       String
+  orgType       String
+  contactName   String
+  jobTitle      String?
+  phone         String
+  email         String?
+  city          String
+  service       String // challenge | experience | fest | studio | unsure
+  experiences   String[] // for «خارج الملعب»: show | code | live
+  format        String?
+  participants  Int?
+  ageFrom       Int?
+  ageTo         Int?
+  preferredDate String?
+  venue         String?
+  budget        String?
+  notes         String?
+  consentAt     DateTime
+  status        QuoteStatus @default(NEW)
+  adminNote     String?
+
+  @@index([status, createdAt])
+}

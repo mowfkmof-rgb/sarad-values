@@ -1,15 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
+import { StudioSubnav } from "./StudioSubnav";
 
 export const navLinks = [
   { href: "/", label: "الرئيسية" },
-  { href: "/about", label: "عن البرنامج" },
+  { href: "/about", label: "من نحن" },
+  { href: "/services", label: "خدماتنا" },
+  { href: "/studio", label: "استوديو الذات" },
+  { href: "/audience", label: "لمن نقدّم" },
+  { href: "/contact", label: "تواصل معنا" },
+];
+
+export const studioLinks = [
+  { href: "/studio", label: "نظرة عامة" },
+  { href: "/studio/about", label: "عن البرنامج" },
   { href: "/programs", label: "البرامج" },
   { href: "/assessments", label: "الاختبارات" },
   { href: "/fees", label: "الرسوم والتسجيل" },
   { href: "/faq", label: "الأسئلة الشائعة" },
-  { href: "/contact", label: "تواصل معنا" },
 ];
 
 export async function SiteHeader() {
@@ -19,19 +28,14 @@ export async function SiteHeader() {
   return (
     <header className="print:hidden sticky top-0 z-40 border-b border-gold-500/20 bg-navy-900/95 text-ivory backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="استوديو الذات، الصفحة الرئيسية">
-          <span className="leading-tight">
-            <span className="block text-lg font-bold text-ivory">استوديو الذات</span>
-            <span className="block text-[11px] tracking-wide text-gold-300">بإشراف سُراد</span>
-          </span>
-          <span aria-hidden className="h-8 w-px bg-gold-500/30" />
+        <Link href="/" className="flex shrink-0 items-center" aria-label="سُراد لتنظيم الفعاليات، الصفحة الرئيسية">
           <Image
             src="/images/sarad-logo-horizontal.png"
             alt="شعار سُراد"
             width={261}
             height={109}
             priority
-            className="h-9 w-auto"
+            className="h-10 w-auto"
           />
         </Link>
 
@@ -47,10 +51,10 @@ export async function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <span className="hidden sm:block">
-            <Link href="/diagnostic" className="btn-gold px-4 py-2 text-sm">
-              اكتشف البرنامج الأنسب
+            <Link href="/quote" className="btn-gold px-4 py-2 text-sm">
+              اطلب عرضًا
             </Link>
           </span>
           <Link href={accountHref} className="hidden text-sm text-ivory/80 hover:text-gold-300 sm:inline">
@@ -67,7 +71,7 @@ export async function SiteHeader() {
             </summary>
             <nav
               aria-label="قائمة الجوال"
-              className="absolute left-0 mt-2 w-60 rounded-2xl border border-gold-500/30 bg-navy-900 p-3 shadow-xl"
+              className="absolute left-0 mt-2 max-h-[80vh] w-64 overflow-y-auto rounded-2xl border border-gold-500/30 bg-navy-900 p-3 shadow-xl"
             >
               <ul className="flex flex-col">
                 {navLinks.map((l) => (
@@ -83,8 +87,8 @@ export async function SiteHeader() {
                   </Link>
                 </li>
                 <li className="mt-2">
-                  <Link href="/diagnostic" className="btn-gold w-full py-2 text-sm">
-                    اكتشف البرنامج الأنسب
+                  <Link href="/quote" className="btn-gold w-full py-2 text-sm">
+                    اطلب عرضًا
                   </Link>
                 </li>
               </ul>
@@ -92,6 +96,7 @@ export async function SiteHeader() {
           </details>
         </div>
       </div>
+      <StudioSubnav links={studioLinks} />
     </header>
   );
 }
