@@ -1,0 +1,125 @@
+// Database schema for the SARAD values program site.
+// Data minimisation: the child record holds first name, birth date and gender only.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PARENT
+  STAFF
+  ADMIN
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+enum ApplicationStatus {
+  SUBMITTED // registered, interview not booked yet
+  INTERVIEW_BOOKED
+  ACCEPTED // passed the interview, waiting for payment
+  REJECTED
+  PAID
+  CANCELLED
+}
+
+enum ConsentType {
+  ASSESSMENTS // child may take / parent may answer the assessments
+  DATA_PROCESSING // processing of the child's data per the privacy policy
+}
+
+model User {
+  id           String    @id @default(cuid())
+  role         Role      @default(PARENT)
+  name         String
+  email        String    @unique
+  phone        String
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  children     Child[]
+  sessions     Session[]
+  consents     Consent[]
+}
+
+model Session {
+  id        String   @id // sha256 of the cookie token
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Child {
+  id           String        @id @default(cuid())
+  parentId     String
+  parent       User          @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  firstName    String
+  birthDate    DateTime      @db.Date
+  gender       Gender
+  createdAt    DateTime      @default(now())
+  applications Application[]
+  consents     Consent[]
+}
+
+model Consent {
+  id          String      @id @default(cuid())
+  childId     String
+  child       Child       @relation(fields: [childId], references: [id], onDelete: Cascade)
+  parentId    String
+  parent      User        @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  type        ConsentType
+  textVersion String // which wording the parent agreed to
+  givenAt     DateTime    @default(now())
+  withdrawnAt DateTime?
+
+  @@index([childId, type])
+}
+
+model Application {
+  id          String            @id @default(cuid())
+  childId     String
+  child       Child             @relation(fields: [childId], references: [id], onDelete: Cascade)
+  programSlug String
+  status      ApplicationStatus @default(SUBMITTED)
+  diagnostic  Json? // diagnostic answers + result, if the parent took it
+  decisionAt  DateTime?
+  decisionNote String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  booking     InterviewBooking?
+
+  @@index([status])
+}
+
+model InterviewSlot {
+  id          String             @id @default(cuid())
+  startsAt    DateTime
+  durationMin Int                @default(20)
+  location    String             @default("مقر سُراد، جدة")
+  capacity    Int                @default(1)
+  active      Boolean            @default(true)
+  createdAt   DateTime           @default(now())
+  bookings    InterviewBooking[]
+
+  @@index([startsAt])
+}
+
+model InterviewBooking {
+  id            String        @id @default(cuid())
+  slotId        String
+  slot          InterviewSlot @relation(fields: [slotId], references: [id], onDelete: Restrict)
+  applicationId String        @unique
+  application   Application   @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  createdAt     DateTime      @default(now())
+
+  @@index([slotId])
+}

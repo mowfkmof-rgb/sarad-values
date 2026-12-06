@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { currentUser } from "@/lib/auth";
 
 export const navLinks = [
   { href: "/", label: "الرئيسية" },
@@ -11,7 +12,10 @@ export const navLinks = [
   { href: "/contact", label: "تواصل معنا" },
 ];
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const user = await currentUser();
+  const accountHref = user ? (user.role === "PARENT" ? "/account" : "/admin") : "/login";
+  const accountLabel = user ? (user.role === "PARENT" ? "حسابي" : "لوحة الإدارة") : "دخول";
   return (
     <header className="sticky top-0 z-40 border-b border-gold-500/20 bg-navy-900/95 text-ivory backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
@@ -42,8 +46,8 @@ export function SiteHeader() {
           <Link href="/diagnostic" className="btn-gold hidden px-4 py-2 text-sm sm:inline-flex">
             اكتشف البرنامج الأنسب
           </Link>
-          <Link href="/login" className="hidden text-sm text-ivory/80 hover:text-gold-300 sm:inline">
-            دخول
+          <Link href={accountHref} className="hidden text-sm text-ivory/80 hover:text-gold-300 sm:inline">
+            {accountLabel}
           </Link>
 
           {/* Mobile menu: works without JavaScript */}
@@ -67,8 +71,8 @@ export function SiteHeader() {
                   </li>
                 ))}
                 <li>
-                  <Link href="/login" className="block rounded-lg px-3 py-2 hover:bg-navy-800">
-                    دخول
+                  <Link href={accountHref} className="block rounded-lg px-3 py-2 hover:bg-navy-800">
+                    {accountLabel}
                   </Link>
                 </li>
                 <li className="mt-2">
