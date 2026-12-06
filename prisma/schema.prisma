@@ -97,6 +97,8 @@ model Application {
   updatedAt   DateTime          @updatedAt
   booking     InterviewBooking?
   payments    Payment[]
+  assessments Assessment[]
+  postOpenedAt DateTime? // staff opened the post-test for this child (end of program)
 
   @@index([status])
 }
@@ -172,4 +174,29 @@ model Invoice {
   buyerPhone String
   // Seller VAT number at issue time; empty while SARAD is not VAT-registered.
   sellerVatNumber String?
+}
+
+enum AssessmentKind {
+  PRE
+  POST
+}
+
+enum AssessmentVersion {
+  PARENT // ages 8–11: the parent answers about the child
+  SELF // ages 12–16: the child answers
+}
+
+// Values scale taken before and after the program. The version is fixed at the pre-test.
+model Assessment {
+  id            String            @id @default(cuid())
+  applicationId String
+  application   Application       @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  kind          AssessmentKind
+  version       AssessmentVersion
+  ageAtTest     Int
+  answers       Json // item id -> 1..5
+  scores        Json // { total, values: [{ value, score }] } on a 0..100 scale
+  completedAt   DateTime          @default(now())
+
+  @@unique([applicationId, kind])
 }

@@ -21,6 +21,7 @@ export default async function AccountPage({
     include: {
       applications: { orderBy: { createdAt: "desc" }, include: {
           booking: { include: { slot: true } },
+          assessments: { select: { kind: true } },
           payments: { where: { invoice: { isNot: null } }, include: { invoice: true }, orderBy: { createdAt: "desc" }, take: 1 },
         },
       },
@@ -96,6 +97,21 @@ export default async function AccountPage({
                       {a.status === "ACCEPTED" ? (
                         <Link href={`/account/pay/${a.id}`} className="btn-gold px-4 py-2 text-sm">
                           ادفع الرسوم وثبّت المقعد
+                        </Link>
+                      ) : null}
+                      {a.status === "PAID" && !a.assessments.some((x) => x.kind === "PRE") ? (
+                        <Link href={`/account/assess/${a.id}`} className="btn-gold px-4 py-2 text-sm">
+                          ابدأ مقياس القيم (قبل البرنامج)
+                        </Link>
+                      ) : null}
+                      {a.status === "PAID" && a.postOpenedAt && !a.assessments.some((x) => x.kind === "POST") ? (
+                        <Link href={`/account/assess/${a.id}`} className="btn-gold px-4 py-2 text-sm">
+                          مقياس القيم بعد البرنامج
+                        </Link>
+                      ) : null}
+                      {a.assessments.length > 0 ? (
+                        <Link href={`/account/results/${a.id}`} className="text-sm font-bold text-navy-900 underline">
+                          النتائج
                         </Link>
                       ) : null}
                       {a.payments[0]?.invoice ? (
