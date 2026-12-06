@@ -84,14 +84,16 @@ export const joinSteps = [
   { title: "الاختبار التشخيصي", description: "3 دقائق تعرف بعدها البرنامج الأنسب لطفلك." },
   { title: "التسجيل", description: "أنشئ حسابك وأضف طفلك وأعطِ موافقتك." },
   { title: "المقابلة", description: "احجز موعدًا لمقابلة شخصية قصيرة مع فريق سُراد." },
-  { title: "الدفع بعد القبول", description: "لا تدفع إلا بعد قبول طفلك: مدى أو Apple Pay أو البطاقة." },
+  { title: "الدفع بعد القبول", description: "لا تدفع إلا بعد قبول طفلك: مدى أو فيزا أو ماستركارد." },
 ];
 
-// ESTIMATE: approved starting price, editable later from the admin dashboard.
+// Prices approved by moof on 2026-12-06 (Self Studio): 300 SAR per program, 750 SAR for all three.
+// All values are editable from the admin dashboard.
 export const pricing = {
-  pricePerProgramSar: 1800,
-  siblingDiscountPercent: 10,
-  twoProgramsDiscountPercent: 15,
+  pricePerProgramSar: 300,
+  threeProgramsBundleSar: 750, // same child in all three programs; 0 turns the bundle off
+  siblingDiscountPercent: 0,
+  twoProgramsDiscountPercent: 0,
   vatEnabled: false,
   vatPercent: 15,
 };
@@ -111,7 +113,7 @@ export const faqs = [
   },
   {
     q: "متى أدفع؟",
-    a: "بعد قبول طفلك في المقابلة فقط. الدفع إلكتروني عبر مدى أو Apple Pay أو فيزا وماستركارد.",
+    a: "بعد قبول طفلك في المقابلة فقط. الدفع إلكتروني عبر مدى أو فيزا أو ماستركارد.",
   },
   {
     q: "من يجيب على الاختبارات؟",

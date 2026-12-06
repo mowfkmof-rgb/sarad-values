@@ -55,6 +55,7 @@ export default async function AdminSettings() {
             <SettingsForm action={savePricingAction}>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Input label="رسوم البرنامج (ريال)" name="pricePerProgramSar" type="number" defaultValue={s.pricing.pricePerProgramSar} />
+                <Input label="باقة البرامج الثلاثة (ريال)" name="threeProgramsBundleSar" type="number" defaultValue={s.pricing.threeProgramsBundleSar} hint="0 = بلا باقة" />
                 <Input label="خصم الإخوة %" name="siblingDiscountPercent" type="number" defaultValue={s.pricing.siblingDiscountPercent} />
                 <Input label="خصم البرنامج الثاني %" name="twoProgramsDiscountPercent" type="number" defaultValue={s.pricing.twoProgramsDiscountPercent} />
                 <Input label="نسبة الضريبة %" name="vatPercent" type="number" defaultValue={s.pricing.vatPercent} />
@@ -63,7 +64,7 @@ export default async function AdminSettings() {
                 <input type="checkbox" name="vatEnabled" defaultChecked={s.pricing.vatEnabled} className="h-5 w-5" />
                 <span>تفعيل ضريبة القيمة المضافة (فقط بعد التسجيل في هيئة الزكاة ومراجعة متطلبات الفوترة الإلكترونية)</span>
               </label>
-              <p className="text-xs text-ink/55">الخصمان لا يُجمعان، ويُطبَّق الأكبر. السعر الجديد يُطبَّق على عمليات الدفع القادمة فقط.</p>
+              <p className="text-xs text-ink/55">الباقة تُطبَّق عند دفع البرنامج الثالث لنفس الطفل. الخصومات لا تُجمع، ويُطبَّق الأكبر. السعر الجديد يُطبَّق على عمليات الدفع القادمة فقط.</p>
             </SettingsForm>
           </section>
 

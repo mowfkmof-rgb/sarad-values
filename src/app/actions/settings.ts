@@ -21,6 +21,7 @@ export async function savePricingAction(_p: FormState, f: FormData): Promise<For
   const r = z
     .object({
       pricePerProgramSar: num(1, 100000),
+      threeProgramsBundleSar: num(0, 300000),
       siblingDiscountPercent: num(0, 100),
       twoProgramsDiscountPercent: num(0, 100),
       vatPercent: num(0, 100),

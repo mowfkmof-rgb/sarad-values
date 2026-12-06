@@ -38,17 +38,24 @@ export default async function FeesPage() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <div className="card">
-            <h3 className="text-lg font-bold text-navy-900">خصومات الأسرة</h3>
+            <h3 className="text-lg font-bold text-navy-900">الباقة والخصومات</h3>
             <ul className="mt-3 space-y-2 text-ink/80">
-              <li>
-                الأخ الثاني فأكثر: خصم {pricing.siblingDiscountPercent}% ({formatSar(sibling)} للبرنامج)
-              </li>
-              <li>برنامجان لنفس الطفل: خصم {pricing.twoProgramsDiscountPercent}% على الإجمالي</li>
+              {pricing.threeProgramsBundleSar > 0 ? (
+                <li className="rounded-xl bg-gold-300/30 p-3 font-bold text-navy-900">
+                  ⭐ باقة البرامج الثلاثة: {formatSar(pricing.threeProgramsBundleSar)} بدل {formatSar(pricing.pricePerProgramSar * 3)}
+                </li>
+              ) : null}
+              {pricing.siblingDiscountPercent > 0 ? (
+                <li>
+                  الأخ الثاني فأكثر: خصم {pricing.siblingDiscountPercent}% ({formatSar(sibling)} للبرنامج)
+                </li>
+              ) : null}
+              {pricing.twoProgramsDiscountPercent > 0 ? <li>برنامجان لنفس الطفل: خصم {pricing.twoProgramsDiscountPercent}%</li> : null}
             </ul>
           </div>
           <div className="card">
             <h3 className="text-lg font-bold text-navy-900">طرق الدفع</h3>
-            <p className="mt-3 text-ink/80">دفع إلكتروني آمن عبر مدى، Apple Pay، فيزا وماستركارد، مع فاتورة بالريال السعودي.</p>
+            <p className="mt-3 text-ink/80">دفع إلكتروني آمن عبر مدى وفيزا وماستركارد، مع فاتورة بالريال السعودي.</p>
             <p className="mt-2 font-bold text-gold-700">الدفع بعد قبول طفلك في المقابلة فقط.</p>
           </div>
         </div>

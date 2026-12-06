@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { quote } from "@/lib/pricing";
 
-const cfg = { pricePerProgramSar: 1800, siblingDiscountPercent: 10, twoProgramsDiscountPercent: 15, vatEnabled: false, vatPercent: 15 };
+const cfg = { pricePerProgramSar: 1800, threeProgramsBundleSar: 0, siblingDiscountPercent: 10, twoProgramsDiscountPercent: 15, vatEnabled: false, vatPercent: 15 };
 const app = { childId: "c1", programSlug: "waei" };
 
 describe("quote", () => {
@@ -27,5 +27,14 @@ describe("quote", () => {
   it("adds VAT after the discount when enabled", () => {
     const q = quote(app, [{ childId: "c2", programSlug: "waei" }], { ...cfg, vatEnabled: true });
     expect(q).toMatchObject({ vatPercent: 15, vatHalalas: 24300, amountHalalas: 186300 });
+  });
+
+  it("bundle: third program of the same child completes 750 (300+300+150)", () => {
+    const b = { pricePerProgramSar: 300, threeProgramsBundleSar: 750, siblingDiscountPercent: 0, twoProgramsDiscountPercent: 0, vatEnabled: false, vatPercent: 15 };
+    expect(quote(app, [], b).amountHalalas).toBe(30000);
+    expect(quote(app, [{ childId: "c1", programSlug: "tamkeen" }], b).amountHalalas).toBe(30000);
+    const q = quote(app, [{ childId: "c1", programSlug: "tamkeen" }, { childId: "c1", programSlug: "ittizan" }], b);
+    expect(q).toMatchObject({ discountReason: "BUNDLE", discountHalalas: 15000, amountHalalas: 15000 });
+    expect(quote(app, [{ childId: "c2", programSlug: "tamkeen" }, { childId: "c2", programSlug: "ittizan" }], b).amountHalalas).toBe(30000);
   });
 });
